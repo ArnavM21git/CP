@@ -262,7 +262,12 @@ void solve() {
     {
         r=max(r,a[i]-m);
     }
-    cout<<((n-(n/2))*r)+(n/2)*l<<" "<<l+r<<endl;
+    ll sum=0;
+    rep(i,0,n)
+    {
+        sum+=abs(a[i]-m);
+    }
+    cout<<sum<<" "<<l+r<<endl;
 }
 
 int32_t main() {
