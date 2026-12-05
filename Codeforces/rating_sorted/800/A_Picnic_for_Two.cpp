@@ -249,25 +249,25 @@ struct DSU
 };
 
 void solve() {
-    int n,x,y;cin>>n>>x>>y;
-    vector<int> a(n,0),b(n,0);
-    for(int i=0;;i+=x)
+    int l,a,b;cin>>l>>a>>b;
+    vector<int> aa(l,0),ba(l,0);
+    for(int i=0;i<l;i=(i+a)%l)
     {
-        if(a[i%n]==0) a[i%n]++;
-        else break;
+        if(aa[i]>0) break;
+        else aa[i]++;
     }
-    for(int i=0;;i+=y)
+    for(int i=0;i<l;i=(i+b)%l)
     {
-        if(b[i%n]==0) b[i%n]++;
-        else break;
+        if(ba[i]>0) break;
+        else ba[i]++;
     }
-    int sz=n;
     int c=0;
-    for(int i=0;i<sz;i++)
+    rep(i,0,l)
     {
-        if(a[i]==1 &&b[i]==1) c++;
+        if(aa[i]==1 && ba[i]==1) c++;
     }
     cout<<c<<endl;
+
 }
 
 int32_t main() {
