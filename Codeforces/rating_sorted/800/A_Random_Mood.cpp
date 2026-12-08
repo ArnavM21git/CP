@@ -163,18 +163,18 @@ void fast_io() {
     cin.tie(nullptr);
 }
 
-int binexp(int a, int b, int mod) //if mod is 10^18 then binmul
+double binexp(double a, ll b) //if mod is 10^18 then binmul
 {
-    a %= mod;
-    int res = 1;
+    // a %= mod;
+    double res = 1;
     while(b)
     {
         if(b & 1)
         {
-            res = (res * a) % mod;//if mod~10^18: res=binmul(res,a,mod);
+            res = (res * a) ;//if mod~10^18: res=binmul(res,a,mod);
         }
         b >>= 1;
-        a = (a * a) % mod; //if mod~10^18: a=binmul(a,a,mod);
+        a = (a * a) ; //if mod~10^18: a=binmul(a,a,mod);
     }
     return res;
 }
@@ -251,7 +251,9 @@ struct DSU
 void solve() {
     int n;cin>>n;
     double p;cin>>p;
-    
+    double t=binexp(1-2*p,n);
+    double ans=(1+t)/2;
+    cout<<fixed<<setprecision(10)<<ans<<endl;
 }
 
 int32_t main() {
@@ -260,7 +262,7 @@ int32_t main() {
     auto start = chrono::high_resolution_clock::now();
 
     int t = 1;
-    cin >> t;
+    // cin >> t;
 
     while (t--) {
         solve();
